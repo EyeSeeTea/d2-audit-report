@@ -5,6 +5,9 @@ import checker from "vite-plugin-checker";
 import nodePolyfills from "vite-plugin-node-stdlib-browser";
 import * as path from "path";
 
+// Vite inlines these in the public bundle. Never add credentials here.
+const publicEnvVars = ["VITE_D2LOGGER_ORG_UNIT", "VITE_D2LOGGER_PROGRAM"];
+
 export default ({ mode }): UserConfig => {
     const isLibraryMode = mode === "library";
 
@@ -93,6 +96,7 @@ function getAppConfig(env: Record<string, string>): UserConfig {
             port: parseInt(env.VITE_PORT),
             proxy: proxy,
         },
+        envPrefix: publicEnvVars,
         resolve: {
             alias: {
                 $: path.resolve(__dirname, "./src"),
